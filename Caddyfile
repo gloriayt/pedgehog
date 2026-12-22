@@ -1,5 +1,5 @@
 pedgehog.com, www.pedgehog.com {
-  handle_path /api/* {
+  handle /api/* {
     reverse_proxy api:3000
   }
   handle {
