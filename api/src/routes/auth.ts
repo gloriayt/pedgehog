@@ -5,7 +5,7 @@ import authConfig from "../authConfig.js";
 const auth: FastifyPluginAsync = async (app) => {
 	app.route({
 		method: ["GET", "POST"],
-		url: "/api/auth/*",
+		url: "/auth/*",
 		async handler(request, reply) {
 			try {
 				const url = new URL(request.url, process.env.BETTER_AUTH_URL);
