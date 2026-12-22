@@ -18,6 +18,7 @@ export default async function walks(app: FastifyInstance) {
 			[dog_id],
 		);
 		reply.code(201);
+
 		return rows[0];
 	});
 
@@ -29,6 +30,7 @@ export default async function walks(app: FastifyInstance) {
 				: "SELECT * FROM walks ORDER BY started_at DESC",
 			dog_id ? [dog_id] : [],
 		);
+
 		return rows;
 	});
 
@@ -41,6 +43,7 @@ export default async function walks(app: FastifyInstance) {
 			reply.code(404);
 			return { error: "Walk not found" };
 		}
+
 		return rows[0];
 	});
 
@@ -104,6 +107,7 @@ export default async function walks(app: FastifyInstance) {
 		const { rows } = await pool.query("SELECT * FROM walks WHERE id = $1", [
 			id,
 		]);
+
 		return rows[0];
 	});
 
@@ -122,6 +126,7 @@ export default async function walks(app: FastifyInstance) {
 			[id, lng, lat, recorded_at ?? null],
 		);
 		reply.code(201);
+
 		return rows[0];
 	});
 
@@ -137,6 +142,7 @@ export default async function walks(app: FastifyInstance) {
 			return { error: "Walk not found" };
 		}
 		const { rows } = await pool.query("SELECT * FROM walks WHERE id = $1", [id]);
+
 		return rows[0];
 	});
 
@@ -150,6 +156,7 @@ export default async function walks(app: FastifyInstance) {
 			reply.code(404);
 			return { error: "Walk not found" };
 		}
+
 		reply.code(204);
 	});
 
@@ -163,6 +170,7 @@ export default async function walks(app: FastifyInstance) {
 			reply.code(404);
 			return { error: "No route available" };
 		}
+
 		return JSON.parse(rows[0].geojson);
 	});
 }

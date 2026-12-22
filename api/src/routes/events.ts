@@ -7,6 +7,7 @@ export default async function events(app: FastifyInstance) {
 		const { rows } = await pool.query(
 			"SELECT * FROM event_types ORDER BY category, label",
 		);
+
 		return rows;
 	});
 
@@ -50,6 +51,7 @@ export default async function events(app: FastifyInstance) {
 			],
 		);
 		reply.code(201);
+
 		return rows[0];
 	});
 
@@ -68,10 +70,12 @@ export default async function events(app: FastifyInstance) {
 			WHERE id = $1`,
 			[id, event_type_id ?? null, intensity ?? null, notes ?? null],
 		);
+
 		if (!rowCount) {
 			reply.code(404);
 			return { error: "Event not found" };
 		}
+
 		return { ok: true };
 	});
 
@@ -80,10 +84,12 @@ export default async function events(app: FastifyInstance) {
 		const { rowCount } = await pool.query("DELETE FROM events WHERE id = $1", [
 			id,
 		]);
+
 		if (!rowCount) {
 			reply.code(404);
 			return { error: "Event not found" };
 		}
+
 		reply.code(204);
 	});
 
@@ -94,15 +100,19 @@ export default async function events(app: FastifyInstance) {
 		};
 		const conditions: string[] = [];
 		const params: string[] = [];
+
 		if (walk_id) {
 			params.push(walk_id);
 			conditions.push(`e.walk_id = $${params.length}`);
 		}
+
 		if (dog_id) {
 			params.push(dog_id);
 			conditions.push(`e.dog_id = $${params.length}`);
 		}
+
 		const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
+
 		const { rows } = await pool.query(
 			`SELECT e.*, et.label, et.category, et.direction, et.type,
 				ST_Y(e.location::geometry) AS lat, ST_X(e.location::geometry) AS lng
@@ -111,6 +121,7 @@ export default async function events(app: FastifyInstance) {
 			${where} ORDER BY e.occurred_at`,
 			params,
 		);
+
 		return rows;
 	});
 }

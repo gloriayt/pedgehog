@@ -1,12 +1,14 @@
 import cors from "@fastify/cors";
-import Fastify from "fastify";
+import Fastify, { RegisterOptions } from "fastify";
 import "dotenv/config";
+import auth from "./routes/auth.js";
 import dogs from "./routes/dogs.js";
 import events from "./routes/events.js";
 import walks from "./routes/walks.js";
 import { endStaleWalks, fillMissingSuburbs } from "./walkHelpers.js";
 
 const app = Fastify({ logger: true });
+const fastifyOption: RegisterOptions = { prefix: "/api" };
 
 await app.register(cors, {
 	origin: [
@@ -19,9 +21,10 @@ await app.register(cors, {
 
 app.get("/health", async () => ({ status: "ok" }));
 
-app.register(dogs);
-app.register(walks);
-app.register(events);
+app.register(dogs, fastifyOption);
+app.register(walks, fastifyOption);
+app.register(events, fastifyOption);
+app.register(auth, fastifyOption);
 
 app
 	.listen({ port: 3000, host: "0.0.0.0" })

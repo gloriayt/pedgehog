@@ -14,6 +14,7 @@ export default async function dogs(app: FastifyInstance) {
 			[name, breed],
 		);
 		reply.code(201);
+
 		return rows[0];
 	});
 }
