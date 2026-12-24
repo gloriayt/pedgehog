@@ -150,7 +150,7 @@ function DsShell({ sprite, walking, top, bottom, listLayout, onButtonPress }: Pr
 										<Loader /> On a walk!
 									</div>
 								) : (
-									<div className="title">PRETZEL</div>
+									<div className="title">PEDGEHOG</div>
 								)}
 								<div style={{ position: "relative" }}>
 									{reaction === "woah" && <div className="woah">‼️</div>}
